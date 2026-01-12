@@ -71,6 +71,13 @@ td.num {
   color: #555;
 }
 
+td.descripcion {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .no-data {
   text-align: center !important;
   padding: 2rem !important;

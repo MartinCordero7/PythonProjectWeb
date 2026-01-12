@@ -26,22 +26,22 @@ function App() {
       });
   }, []);
 
+  const formatPrecio = (value) => {
+    if (value == null) return '';
+    return `$${value.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;  
+  };
+
   const formatDiscount = (value) => {
     if (value == null) return '';
     const pct = value > 1 ? value : value * 100;
     return `${pct.toFixed(0)}%`;
   };
 
-  const formatTotalSale = (value) => {
-    if (value == null) return '';
-    return `$${value.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;  
-  };
-
   if (loading) {
     return (
       <div className="container">
-        <h1>Datos de MongoDB</h1>
-        <p>Cargando...</p>
+        <h1>Catálogo de Productos</h1>
+        <p>Cargando productos...</p>
       </div>
     );
   }
@@ -49,7 +49,7 @@ function App() {
   if (error) {
     return (
       <div className="container">
-        <h1>Datos de MongoDB</h1>
+        <h1>Catálogo de Productos</h1>
         <p className="error">Error: {error}</p>
       </div>
     );
@@ -58,37 +58,37 @@ function App() {
   return (
     <div className="container">
       <div className="header">
-        <h1>📋 Clientes MongoDB</h1>
+        <h1>🛒 Catálogo de Productos</h1>
       </div>
 
       <div className="table-container">
         <table>
           <thead>
             <tr>
-              <th>ID</th>
               <th>Nombre</th>
-              <th>Email</th>
-              <th>Tipo</th>
+              <th>Precio</th>
+              <th>Categoría</th>
+              <th>Stock</th>
               <th>Descuento</th>
-              <th>Total Venta</th>
+              <th>Descripción</th>
             </tr>
           </thead>
           <tbody>
             {items.length === 0 ? (
               <tr>
                 <td colSpan="6" className="no-data">
-                  Sin datos
+                  Sin productos disponibles
                 </td>
               </tr>
             ) : (
               items.map((item, index) => (
                 <tr key={item.id || index}>
-                  <td>{item.id || ''}</td>
-                  <td><strong>{item.fullName || ''}</strong></td>
-                  <td>{item.email || ''}</td>
-                  <td>{item.type || ''}</td>
-                  <td className="num">{formatDiscount(item.discount)}</td>
-                  <td className="num">{formatTotalSale(item.totalSale)}</td>
+                  <td><strong>{item.nombre || ''}</strong></td>
+                  <td className="num">{formatPrecio(item.precio)}</td>
+                  <td>{item.categoria || ''}</td>
+                  <td className="num">{item.stock || 0}</td>
+                  <td className="num">{formatDiscount(item.descuento)}</td>
+                  <td className="descripcion">{item.descripcion || ''}</td>
                 </tr>
               ))
             )}
