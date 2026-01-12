@@ -12,9 +12,9 @@
 ### 2. Variables de Entorno (Environment Variables)
 Añade estas variables en Render → Settings → Environment:
 ```
-MONGO_URI=mongodb+srv://oop:oop@cluster0.9knxc.mongodb.net/oop?retryWrites=true&w=majority&appName=Cluster0
-MONGO_DB=oop
-MONGO_COLLECTION=Customers
+MONGO_URI=mongodb+srv://juhuh3001_db_user:Espe123@cluster0.olchaay.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+MONGO_DB=test
+MONGO_COLLECTION=products
 ```
 
 ### 3. MongoDB Atlas
@@ -22,8 +22,8 @@ MONGO_COLLECTION=Customers
 - Añade la IP de Render o permite `0.0.0.0/0` (todas las IPs)
 
 ### 4. Verificación
-- Abre: `https://wspython-1.onrender.com/api/items`
-- Debe retornar JSON con tus datos
+- Abre: `https://wspython-1.onrender.com/` (frontend en HTML)
+- O: `https://wspython-1.onrender.com/api/items` (JSON puro)
 
 ---
 

@@ -10,17 +10,30 @@ class Backend:
         self.collection = self.client[db_name][collection_name]
 
     def get_items(self) -> list[dict]:
-        projection = {"_id": 0, "id": 1, "fullName": 1, "email": 1, "type": 1, "discount": 1, "totalSale": 1}
-        docs = list(self.collection.find({}, projection).sort("fullName", 1))
+        projection = {
+            "_id": 0,
+            "id": 1,
+            "nombre": 1,
+            "precio": 1,
+            "categoria": 1,
+            "stock": 1,
+            "imagen": 1,
+            "descripcion": 1,
+            "fechaCreacion": 1,
+            "__v": 1,
+            "descuento": 1,
+            "fechamodificacion": 1
+        }
+        docs = list(self.collection.find({}, projection).sort("nombre", 1))
         return docs
 
 def create_app() -> Flask:
     mongo_uri = os.getenv(
         "MONGO_URI",
-        "mongodb+srv://oop:oop@cluster0.9knxc.mongodb.net/oop?retryWrites=true&w=majority&appName=Cluster0",
+        "mongodb+srv://juhuh3001_db_user:Espe123@cluster0.olchaay.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0",
     )
-    db_name = os.getenv("MONGO_DB", "oop")
-    collection_name = os.getenv("MONGO_COLLECTION", "Customers")
+    db_name = os.getenv("MONGO_DB", "test")
+    collection_name = os.getenv("MONGO_COLLECTION", "products")
 
     backend = Backend(mongo_uri, db_name, collection_name)
     frontend = Frontend()
